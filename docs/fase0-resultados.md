@@ -68,3 +68,11 @@ Las "voces" (Morgan Freeman, Clint Eastwood…) son solo un audio de referencia 
 Entorno `entornos/omnivoice` (Py 3.11, torch 2.8.0+cpu, omnivoice 0.2.1), modelo 3,3 GB. Script `pruebas/tts_omnivoice.py` (`language="es"`).
 - ~100–120 s por frase (~25× tiempo real), algo más lento que IndexTTS. Habla más rápido (frase 1: 4,6 s). Permite fijar la duración exacta.
 - 3 tomas de cada frase de George: **bastante mejor que las anteriores**, sobre todo las segundas tomas.
+- 6 frases nuevas (Barbara y George, 2 tomas) con la referencia original en inglés: **clonación muy conseguida, pero acento británico** ("polisía"). OmniVoice copia el acento de la referencia.
+
+### OmniVoice con "referencia puente" en castellano — **mejor opción hasta ahora**
+Referencia = una toma de IndexTTS ya en castellano del propio personaje (`referencias/george_es.wav` = `indextts_george_2_solo.wav`, `referencias/barbara_es.wav` = `indextts_barbara_1.wav`).
+- ~60–80 s por frase.
+- **Desaparece el acento británico.** Barbara dice "impredecible" y "policía" sin seseo. George: "Quizá" bien, pero un "entonses" en la otra frase.
+- Valoración del usuario: "muy-muy buena opción en general".
+- Flujo propuesto: por personaje, una vez, conseguir una buena toma castellana (IndexTTS + elección de oído) y usarla como referencia de OmniVoice para todas sus frases.
