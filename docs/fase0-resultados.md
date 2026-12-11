@@ -63,3 +63,8 @@ Detecta la gráfica (gfx90c), pero solo trae el "motor" básico (HIP/OpenCL), si
 
 ## Subtitle Edit (TTS con Qwen3-TTS vía CrispASR)
 Las "voces" (Morgan Freeman, Clint Eastwood…) son solo un audio de referencia + su transcripción en `~/.config/Subtitle Edit/TextToSpeech/Qwen3TtsCrispAsr/voices/`: es la misma clonación instantánea de Qwen3-TTS 1.7B Base ya probada (acento anglo-latino), ejecutada en C++ (más rápida). Se puede probar George copiando `george.wav` + `george.txt` a esa carpeta.
+
+## OmniVoice (k2-fsa, 0.6B, CPU)
+Entorno `entornos/omnivoice` (Py 3.11, torch 2.8.0+cpu, omnivoice 0.2.1), modelo 3,3 GB. Script `pruebas/tts_omnivoice.py` (`language="es"`).
+- ~100–120 s por frase (~25× tiempo real), algo más lento que IndexTTS. Habla más rápido (frase 1: 4,6 s). Permite fijar la duración exacta.
+- 3 tomas de cada frase de George: **bastante mejor que las anteriores**, sobre todo las segundas tomas.
