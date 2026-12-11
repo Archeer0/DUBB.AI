@@ -90,9 +90,11 @@ Referencia = una toma de IndexTTS ya en castellano del propio personaje (`refere
   - `george_es4` (limpia): sin ruido, pero z/c tiran a "t" al principio de palabra y aparece "senciyo".
 - `george_es5` = `george_es3` limpiada con BS-RoFormer (solo voz, 44 s): **las tomas 2 son las mejores**; z/c bien, parecido a George se mantiene, no vuelve "hacece". Queda algo de ruido.
 
-## Decisión provisional del motor de voz (pendiente de aprobación)
+## Decisión del motor de voz (aprobada, Fase 0 cerrada el 2026-12-11)
 **OmniVoice + referencia puente castellana por personaje + regla `castellano.py`**:
 1. Por personaje, una vez: conseguir una toma castellana limpia que contenga z/c bien pronunciadas (IndexTTS u OmniVoice, elegida de oído, limpiada con BS-RoFormer).
 2. Todas sus frases: texto pasado por `castellano.py` y generado con OmniVoice usando esa referencia.
 3. 2 tomas por frase para poder elegir (encaja con el control frase a frase).
 Pendiente: el ruido residual (posible limpieza final de cada frase) y "senciyo" (yeísmo) ocasional.
+
+Limpieza final: borrados Qwen3-TTS (entorno + modelo), restos de VoicePowered, scripts de motores descartados y audios de prueba. Se conservan las referencias buenas (`barbara_es`, `george_es`, `george_es5`) y 3 ejemplos en `pruebas/voces/mejores/`.
