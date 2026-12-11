@@ -76,3 +76,12 @@ Referencia = una toma de IndexTTS ya en castellano del propio personaje (`refere
 - **Desaparece el acento británico.** Barbara dice "impredecible" y "policía" sin seseo. George: "Quizá" bien, pero un "entonses" en la otra frase.
 - Valoración del usuario: "muy-muy buena opción en general".
 - Flujo propuesto: por personaje, una vez, conseguir una buena toma castellana (IndexTTS + elección de oído) y usarla como referencia de OmniVoice para todas sus frases.
+- Frase puente rica en c/z con IndexTTS (solo George, 5 tomas): **las 5 sesean** ("entonses, hase sinco o dies…"). IndexTTS no sirve para fabricar la distinción c/z.
+- Misma frase c/z con OmniVoice + referencia puente `george_es.wav` (4 tomas): **también sesean**. La referencia puente no aporta distinción c/z porque apenas la contiene.
+- Frase c/z con IndexTTS mezcla 0.7 (3 tomas): sigue habiendo seseo; en la toma 3 solo "conoces" y "cínica" salen con distinción.
+- **Truco "th"** (OmniVoice, referencia `george_es.wav`, texto "Entonthes, ¿hathe thinco o dieth años que conothes… thínica?"): "entonces", "cinco", "diez" y "conoces" salen **con la z/c de España**. Fallos: "hathe" → "jace" (la h se pronuncia) y "thínica" → "tínica".
+- Variantes "athe" + "thinica"/"thhínica": "hace" arreglado; la c inicial de "cínica" aún suena algo fuerte (el usuario pide un sonido como la "th" de "everything").
+- Variantes de "cínica" (frase corta, 2 tomas): **"ththinica" perfecto en 1 de 2 tomas**; "thinica", "tanthinica" y "everythinica" descartables.
+- Regla provisional: z, ce, ci → "th" dentro de palabra, "thth" a principio de palabra; quitar la h muda (salvo "ch"); quitar tildes en las sílabas transformadas.
+- **Regla automática** (`pruebas/castellano.py`), 4 frases nuevas, 2 tomas: George tiende a "t" (solo "conoces", con th interior, bien; frase 2 toma 2 aceptable). **Barbara mucho mejor**: "No está mal", "Mejor", "Muy bien", "PERFECTA". Hipótesis: la referencia puente de Barbara ya contiene la z/c de España ("policía"); la de George no.
+- Referencia George ampliada (`george_es2.wav` = `george_es.wav` + toma "ththinica" perfecta, unidas): **regresión**: bastante ruido en las 4 tomas y más lento (~100 s). Mejor: frase 2 toma 2. Unir trozos de orígenes distintos ensucia la referencia: descartado.
