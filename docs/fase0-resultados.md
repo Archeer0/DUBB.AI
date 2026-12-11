@@ -85,3 +85,14 @@ Referencia = una toma de IndexTTS ya en castellano del propio personaje (`refere
 - Regla provisional: z, ce, ci → "th" dentro de palabra, "thth" a principio de palabra; quitar la h muda (salvo "ch"); quitar tildes en las sílabas transformadas.
 - **Regla automática** (`pruebas/castellano.py`), 4 frases nuevas, 2 tomas: George tiende a "t" (solo "conoces", con th interior, bien; frase 2 toma 2 aceptable). **Barbara mucho mejor**: "No está mal", "Mejor", "Muy bien", "PERFECTA". Hipótesis: la referencia puente de Barbara ya contiene la z/c de España ("policía"); la de George no.
 - Referencia George ampliada (`george_es2.wav` = `george_es.wav` + toma "ththinica" perfecta, unidas): **regresión**: bastante ruido en las 4 tomas y más lento (~100 s). Mejor: frase 2 toma 2. Unir trozos de orígenes distintos ensucia la referencia: descartado.
+- Referencia = una sola toma de OmniVoice de George con z/c:
+  - `george_es3` (de la prueba con ruido): **z/c correctas y voz de George**, pero hereda algo de ruido; una vez dijo "hacece".
+  - `george_es4` (limpia): sin ruido, pero z/c tiran a "t" al principio de palabra y aparece "senciyo".
+- `george_es5` = `george_es3` limpiada con BS-RoFormer (solo voz, 44 s): **las tomas 2 son las mejores**; z/c bien, parecido a George se mantiene, no vuelve "hacece". Queda algo de ruido.
+
+## Decisión provisional del motor de voz (pendiente de aprobación)
+**OmniVoice + referencia puente castellana por personaje + regla `castellano.py`**:
+1. Por personaje, una vez: conseguir una toma castellana limpia que contenga z/c bien pronunciadas (IndexTTS u OmniVoice, elegida de oído, limpiada con BS-RoFormer).
+2. Todas sus frases: texto pasado por `castellano.py` y generado con OmniVoice usando esa referencia.
+3. 2 tomas por frase para poder elegir (encaja con el control frase a frase).
+Pendiente: el ruido residual (posible limpieza final de cada frase) y "senciyo" (yeísmo) ocasional.
