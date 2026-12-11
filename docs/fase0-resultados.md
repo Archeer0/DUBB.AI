@@ -57,3 +57,9 @@ Regla general: **nunca usar el backend sox de torchaudio** (se cierra con error 
 - **0.7: alternativa aceptable** si no hay nada mejor: más castellano, menos George, pero se acerca bastante.
 - Repetición (3 tomas): **0.6** frase 1 → solo la toma 2 en castellano. **0.7** frase 1 → las 3 latinas; frase 2 → las 3 en castellano. Parecido a George prácticamente igual en todas.
 - Conclusión provisional: ninguna mezcla garantiza castellano; la frase 1 tiende a latino casi siempre. Pendiente decidir: ajuste fino de IndexTTS con voces de España (necesita GPU alquilada o Mac) u otras vías.
+
+## ROCm del sistema (/opt/rocm 10.2, paquete opencl-amd)
+Detecta la gráfica (gfx90c), pero solo trae el "motor" básico (HIP/OpenCL), sin las bibliotecas de cálculo (rocBLAS, MIOpen) que necesitan PyTorch o llama.cpp. No cambia la conclusión: CPU para PyTorch, Vulkan para llama.cpp.
+
+## Subtitle Edit (TTS con Qwen3-TTS vía CrispASR)
+Las "voces" (Morgan Freeman, Clint Eastwood…) son solo un audio de referencia + su transcripción en `~/.config/Subtitle Edit/TextToSpeech/Qwen3TtsCrispAsr/voices/`: es la misma clonación instantánea de Qwen3-TTS 1.7B Base ya probada (acento anglo-latino), ejecutada en C++ (más rápida). Se puede probar George copiando `george.wav` + `george.txt` a esa carpeta.

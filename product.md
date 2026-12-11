@@ -80,7 +80,7 @@ Además:
 
 ## Plataformas y hardware
 
-- **Sistemas:** Linux (Arch, XFCE, X11) y macOS.
+- **Sistemas:** Linux (Arch; escritorios XFCE y KDE; X11 y Wayland) y macOS.
 - **Requisito:** debe funcionar **solo con CPU**. Aprovechará la GPU cuando la haya:
   - NVIDIA (CUDA).
   - AMD (ROCm).
